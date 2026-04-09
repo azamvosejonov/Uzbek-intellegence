@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ui_beta</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <header class="hero">
+    <div class="hero__badge">ui_beta</div>
+    <h1>ui_beta</h1>
+    <p>Chat va rasm generatsiyasi bitta panelda. Tashqi API yo'q, lokal model yo'li ishlaydi.</p>
+  </header>
+
+  <main class="layout">
+    <section class="panel panel-chat">
+      <h2>Chat</h2>
+      <form id="chat-form" class="stack">
+        <label>
+          LLM model path
+          <input id="chat-model" type="text" placeholder="/app/models/llm/my_model.gguf">
+        </label>
+        <label>
+          Prompt
+          <textarea id="chat-prompt" rows="4" placeholder="Savol yozing..."></textarea>
+        </label>
+        <label>
+          System (ixtiyoriy)
+          <input id="chat-system" type="text" placeholder="Masalan: adabiy o'zbek tilida, aniq va qisqa javob bering">
+        </label>
+        <button type="submit">Yuborish</button>
+      </form>
+      <div id="chat-log" class="chat-log" aria-live="polite"></div>
+    </section>
+
+    <section class="panel panel-image">
+      <h2>Image</h2>
+      <form id="image-form" class="stack">
+        <label>
+          Image model path
+          <input id="image-model" type="text" placeholder="/app/models/image/my_image_model.safetensors">
+        </label>
+        <label>
+          Prompt
+          <textarea id="image-prompt" rows="3" placeholder="Masalan: modern architecture, cinematic light"></textarea>
+        </label>
+        <div class="row">
+          <label>
+            Width
+            <input id="image-width" type="number" min="256" max="2048" step="64" value="768">
+          </label>
+          <label>
+            Height
+            <input id="image-height" type="number" min="256" max="2048" step="64" value="768">
+          </label>
+          <label>
+            Steps
+            <input id="image-steps" type="number" min="1" max="80" step="1" value="20">
+          </label>
+        </div>
+        <button type="submit">Rasm Yaratish</button>
+      </form>
+      <div class="preview-wrap">
+        <img id="image-preview" alt="Natija" hidden>
+        <p id="image-status" class="status">Hali rasm yaratilmagan.</p>
+      </div>
+    </section>
+
+    <section class="panel panel-source">
+      <h2>Ma'lumot Manbai</h2>
+      <div id="source-card" class="source-card">Yuklanmoqda...</div>
+    </section>
+  </main>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>

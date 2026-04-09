@@ -1,0 +1,43 @@
+services:
+  mening-modelim:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: mening-modelim:local
+    container_name: mening-modelim
+    entrypoint: ["python3", "/app/ui_beta_entrypoint.py"]
+    command: ["--host", "0.0.0.0", "--port", "8088"]
+    user: "${UID:-1000}:${GID:-1000}"
+    ports:
+      - "8088:8088"
+    restart: unless-stopped
+    stdin_open: true
+    tty: true
+    environment:
+      LLAMA_OFFLINE: "1"
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+      WEBAPP_LLM_MODEL: "${WEBAPP_LLM_MODEL:-}"
+      WEBAPP_IMAGE_MODEL: "${WEBAPP_IMAGE_MODEL:-}"
+      UI_BETA_KB_DB: "/app/kb/kb.sqlite"
+      UI_BETA_KB_MAX_BYTES: "${UI_BETA_KB_MAX_BYTES:-8589934592}"
+      UI_BETA_MODEL_MIN_BYTES: "${UI_BETA_MODEL_MIN_BYTES:-20971520}"
+      UI_BETA_KB_SOURCES: "${UI_BETA_KB_SOURCES:-}"
+      UI_BETA_ENABLE_INTERNET_FALLBACK: "${UI_BETA_ENABLE_INTERNET_FALLBACK:-1}"
+      UI_BETA_ALLOW_HOST_AUTOLINK: "${UI_BETA_ALLOW_HOST_AUTOLINK:-0}"
+    mem_limit: 8g
+    volumes:
+      - ./mening_modelim.py:/app/mening_modelim.py:ro
+      - ./site_server.py:/app/site_server.py:ro
+      - ./ui_beta_entrypoint.py:/app/ui_beta_entrypoint.py:ro
+      - ./kb_engine.py:/app/kb_engine.py:ro
+      - ./kb_manager.py:/app/kb_manager.py:ro
+      - ./kb_online_ingest.py:/app/kb_online_ingest.py:ro
+      - ./internet_fallback.py:/app/internet_fallback.py:ro
+      - ./webapp:/app/webapp:ro
+      - ./models:/app/models
+      - ./outputs:/app/outputs
+      - ./kb:/app/kb
+      - ./kb_data:/app/kb_data
+      - ./my_model_config.json:/app/my_model_config.json:ro
+      - ${HOME}:/host_home:ro

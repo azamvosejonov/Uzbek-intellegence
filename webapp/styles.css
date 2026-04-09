@@ -1,0 +1,242 @@
+:root {
+  --bg-0: #0d141a;
+  --bg-1: #121f2b;
+  --bg-2: #152838;
+  --accent: #ff8f3a;
+  --accent-2: #36d4c1;
+  --text: #eef4f8;
+  --muted: #9fb0bf;
+  --panel: rgba(16, 30, 42, 0.82);
+  --border: rgba(159, 176, 191, 0.3);
+  --ok: #53d18d;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  color: var(--text);
+  font-family: "IBM Plex Sans", "Segoe UI", Tahoma, sans-serif;
+  background: radial-gradient(circle at 15% 15%, #1f3d52 0%, var(--bg-0) 38%),
+              radial-gradient(circle at 82% 22%, #3d2c1a 0%, transparent 45%),
+              linear-gradient(130deg, var(--bg-1), var(--bg-2));
+}
+
+.bg-grid {
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 28px 28px;
+  pointer-events: none;
+  mask-image: radial-gradient(circle at center, black, transparent 78%);
+}
+
+.hero {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 42px 18px 24px;
+  animation: rise 0.55s ease-out;
+}
+
+.hero__badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--accent-2);
+  background: rgba(54, 212, 193, 0.1);
+}
+
+.hero h1 {
+  margin: 12px 0 8px;
+  font-size: clamp(28px, 4.2vw, 52px);
+  line-height: 1.05;
+  font-family: "Source Serif 4", Georgia, serif;
+}
+
+.hero p {
+  max-width: 800px;
+  margin: 0;
+  color: var(--muted);
+}
+
+.layout {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 18px 28px;
+  display: grid;
+  gap: 16px;
+  grid-template-columns: 1.15fr 1fr;
+}
+
+.panel {
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 18px;
+  background: var(--panel);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 10px 28px rgba(4, 12, 18, 0.35);
+  animation: rise 0.55s ease-out;
+}
+
+.panel h2 {
+  margin: 0 0 12px;
+  font-size: 21px;
+}
+
+.panel-chat {
+  grid-row: span 2;
+}
+
+.stack {
+  display: grid;
+  gap: 10px;
+}
+
+label {
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+textarea,
+input {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: rgba(7, 18, 28, 0.8);
+  color: var(--text);
+  padding: 10px 12px;
+  font: inherit;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+textarea:focus,
+input:focus {
+  border-color: var(--accent-2);
+  box-shadow: 0 0 0 3px rgba(54, 212, 193, 0.18);
+}
+
+.row {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+button {
+  border: 0;
+  border-radius: 12px;
+  background: linear-gradient(120deg, var(--accent), #fcb84e);
+  color: #101820;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  padding: 11px 14px;
+  cursor: pointer;
+  transition: transform 0.16s ease, filter 0.2s ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.03);
+}
+
+button:disabled {
+  cursor: wait;
+  opacity: 0.74;
+}
+
+.chat-log {
+  margin-top: 14px;
+  border-top: 1px solid var(--border);
+  padding-top: 14px;
+  max-height: 480px;
+  overflow: auto;
+  display: grid;
+  gap: 10px;
+}
+
+.bubble {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 12px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.bubble.user {
+  background: rgba(255, 143, 58, 0.14);
+  border-color: rgba(255, 143, 58, 0.4);
+}
+
+.bubble.ai {
+  background: rgba(54, 212, 193, 0.12);
+  border-color: rgba(54, 212, 193, 0.35);
+}
+
+.preview-wrap {
+  margin-top: 14px;
+  border-top: 1px solid var(--border);
+  padding-top: 14px;
+}
+
+#image-preview {
+  width: 100%;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  display: block;
+}
+
+.status {
+  margin: 8px 0 0;
+  color: var(--muted);
+}
+
+.source-card {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px;
+  background: rgba(7, 18, 28, 0.72);
+  font-family: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+  line-height: 1.45;
+  white-space: pre-wrap;
+}
+
+.ok {
+  color: var(--ok);
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(12px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 960px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .panel-chat {
+    grid-row: auto;
+  }
+
+  .row {
+    grid-template-columns: 1fr;
+  }
+}
+

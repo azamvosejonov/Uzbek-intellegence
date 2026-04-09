@@ -1,0 +1,50 @@
+{
+  "ok": true,
+  "out_jsonl": "/home/azam/Desktop/ai_1/training/out/train_qa.jsonl",
+  "rows": 65893,
+  "bytes": 52428710,
+  "max_bytes": 52428800,
+  "include_code": false,
+  "sources": [
+    {
+      "source": "SQuAD2",
+      "written_rows": 24732,
+      "total_bytes": 21280622
+    },
+    {
+      "source": "NaturalQuestions",
+      "written_rows": 41156,
+      "total_bytes": 52427752
+    },
+    {
+      "source": "HotpotQA",
+      "written_rows": 5,
+      "total_bytes": 52428710
+    },
+    {
+      "source": "TriviaQA",
+      "written_rows": 0,
+      "total_bytes": 52428710
+    },
+    {
+      "source": "WikiQA",
+      "written_rows": 0,
+      "total_bytes": 52428710
+    },
+    {
+      "source": "Wikipedia",
+      "written_rows": 0,
+      "error": "Dataset scripts are no longer supported, but found wikipedia.py"
+    },
+    {
+      "source": "FineWeb-Edu",
+      "written_rows": 0,
+      "total_bytes": 52428710
+    },
+    {
+      "source": "Gutenberg",
+      "written_rows": 0,
+      "total_bytes": 52428710
+    }
+  ]
+}

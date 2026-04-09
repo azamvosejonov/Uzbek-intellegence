@@ -1,0 +1,9 @@
+{
+  "llama_cli": "",
+  "sd_cli": "",
+  "llm_model": "",
+  "image_model": "",
+  "llm_system_prompt": "Siz professional yordamchisiz. Har doim adabiy o'zbek tilida javob bering, sheva ishlatmang. Javoblar aniq, tartibli va foydali bo'lsin.",
+  "llm_extra_args": [],
+  "image_extra_args": []
+}

@@ -1,0 +1,56 @@
+{
+  "project_root": "/home/azam/Desktop/ai_1",
+  "architecture": {
+    "runtime_type": "inference_orchestration",
+    "inference_engine": {
+      "llama_cpp_present": true,
+      "stable_diffusion_cpp_present": true,
+      "runner_script": "/home/azam/Desktop/ai_1/mening_modelim.py",
+      "web_server_script": "/home/azam/Desktop/ai_1/site_server.py"
+    },
+    "model_architecture": {
+      "description": "Model qatlamlari/parametrlari repository ichida yozilmagan; ular tashqi model weight fayllarida (.gguf/.safetensors) saqlanadi.",
+      "llm_models_found": [],
+      "image_models_found": [],
+      "llm_model_count": 0,
+      "image_model_count": 0
+    },
+    "current_runtime_config": {
+      "llm_model": "",
+      "image_model": "",
+      "llm_system_prompt": "Siz professional yordamchisiz. Har doim adabiy o'zbek tilida javob bering, sheva ishlatmang. Javoblar aniq, tartibli va foydali bo'lsin.",
+      "llm_extra_args": [],
+      "image_extra_args": [],
+      "docker_mem_limit": "8g"
+    }
+  },
+  "training_assets": {
+    "found_checkpoints": [],
+    "count": 0,
+    "train_script_defaults": {
+      "output-dir": "training/out/final_model",
+      "epochs": 3.0,
+      "learning-rate": 0.0001,
+      "weight-decay": 0.01,
+      "warmup-ratio": 0.03,
+      "lr-scheduler-type": "cosine",
+      "per-device-batch-size": 1,
+      "gradient-accumulation-steps": 16,
+      "max-seq-len": 2048,
+      "validation-split": 0.02,
+      "logging-steps": 20,
+      "save-total-limit": 2,
+      "num-workers": 2,
+      "seed": 42,
+      "quick-test-prompt": "Sun'iy intellekt nima?",
+      "quick-test-max-new-tokens": 120
+    },
+    "dataset_builder_present": true,
+    "reset_script_present": true
+  },
+  "weak_points": [
+    "No local .gguf LLM model found in models/llm.",
+    "No local image generation model found in models/image.",
+    "Training dataset JSONL not built yet (training/out/train_qa.jsonl)."
+  ]
+}
